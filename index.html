@@ -1,0 +1,2001 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTM Connect | Appointment Booking</title>
+
+<style>
+:root {
+  --charcoal: #211D2B;
+  --purple: #6845A5;
+  --dark-purple: #4D327F;
+  --lavender: #A88AD2;
+  --gold: #D5B477;
+  --ivory: #F7F5F2;
+  --white: #FFFFFF;
+  --text: #302B38;
+  --muted: #77717E;
+  --border: #E8E2ED;
+  --danger: #B94B5B;
+  --success: #397B69;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* LOGIN AND REGISTER */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at top left, #A88AD2 0%, transparent 35%),
+    linear-gradient(135deg, #211D2B, #4D327F);
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 1050px;
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(0,0,0,.25);
+}
+
+.auth-banner {
+  padding: 55px 45px;
+  color: white;
+  background: linear-gradient(145deg, #211D2B, #6845A5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-banner:before {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(213,180,119,.4);
+  border-radius: 50%;
+  right: -100px;
+  bottom: -80px;
+  box-shadow: 0 0 0 35px rgba(213,180,119,.05),
+              0 0 0 70px rgba(213,180,119,.04);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  background: var(--gold);
+  color: var(--charcoal);
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 23px;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 1;
+}
+
+.banner-content h1 {
+  font-size: 38px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.banner-content p {
+  color: #E7DFF0;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.banner-footer {
+  color: #D8CBE9;
+  font-size: 13px;
+}
+
+.auth-form-area {
+  padding: 55px 50px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.auth-form-area h2 {
+  font-size: 29px;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+
+.auth-subtitle {
+  color: var(--muted);
+  margin-bottom: 30px;
+  font-size: 14px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: #FCFBFD;
+  color: var(--text);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(104,69,165,.1);
+}
+
+.primary-btn {
+  background: var(--purple);
+  color: white;
+  padding: 13px 20px;
+  border-radius: 9px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  background: var(--dark-purple);
+  transform: translateY(-1px);
+}
+
+.full-btn {
+  width: 100%;
+  margin-top: 5px;
+}
+
+.auth-switch {
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.auth-switch span {
+  color: var(--purple);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.demo-note {
+  background: #F5F0FA;
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--dark-purple);
+  line-height: 1.6;
+}
+
+/* MAIN APPLICATION */
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+}
+
+.sidebar {
+  width: 250px;
+  background: var(--charcoal);
+  color: white;
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar .brand {
+  padding: 0 10px 35px;
+  font-size: 19px;
+}
+
+.sidebar .brand-icon {
+  width: 39px;
+  height: 39px;
+}
+
+.nav-label {
+  color: #AFA5BC;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  padding: 10px 13px;
+}
+
+.nav-item {
+  width: 100%;
+  padding: 13px 14px;
+  margin: 3px 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: transparent;
+  color: #DCD5E5;
+  border-radius: 9px;
+  text-align: left;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: var(--purple);
+  color: white;
+}
+
+.nav-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid #494252;
+  padding-top: 18px;
+}
+
+.main-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  height: 75px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 0 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar h2 {
+  font-size: 18px;
+  color: var(--charcoal);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #E9DFF4;
+  color: var(--dark-purple);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.content {
+  padding: 32px 35px;
+  max-width: 1450px;
+  margin: auto;
+}
+
+.welcome {
+  margin-bottom: 28px;
+}
+
+.welcome h1 {
+  font-size: 27px;
+  color: var(--charcoal);
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.section-title {
+  font-size: 20px;
+  color: var(--charcoal);
+  margin-bottom: 18px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(33,29,43,.03);
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: #F1EAF8;
+  border-radius: 11px;
+  font-size: 19px;
+}
+
+.stat-number {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-top: 17px;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.quick-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 23px;
+  border-radius: 13px;
+}
+
+.quick-card h3 {
+  color: var(--charcoal);
+  margin-bottom: 9px;
+  font-size: 16px;
+}
+
+.quick-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 17px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 23px;
+}
+
+.page-heading h1 {
+  font-size: 25px;
+  color: var(--charcoal);
+}
+
+.page-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 23px;
+  margin-bottom: 22px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.toolbar input,
+.toolbar select {
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  outline: none;
+  min-width: 180px;
+}
+
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.staff-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 21px;
+  transition: .2s;
+}
+
+.staff-card:hover {
+  border-color: var(--lavender);
+  box-shadow: 0 8px 20px rgba(33,29,43,.06);
+}
+
+.staff-header {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.staff-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #E7DDF3, #C5ADE0);
+  display: grid;
+  place-items: center;
+  color: var(--dark-purple);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.staff-header h3 {
+  font-size: 15px;
+  color: var(--charcoal);
+  margin-bottom: 4px;
+}
+
+.staff-header p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.staff-detail {
+  border-top: 1px solid var(--border);
+  padding-top: 13px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.status-note {
+  display: inline-block;
+  padding: 5px 9px;
+  background: #F5F0FA;
+  color: var(--dark-purple);
+  border-radius: 6px;
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+/* BOOKING */
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1.4fr .8fr;
+  gap: 20px;
+}
+
+.booking-form {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 13px;
+}
+
+.booking-form h2 {
+  font-size: 19px;
+  margin-bottom: 22px;
+  color: var(--charcoal);
+}
+
+.booking-side {
+  background: linear-gradient(145deg, #211D2B, #4D327F);
+  color: white;
+  padding: 26px;
+  border-radius: 13px;
+  align-self: start;
+}
+
+.booking-side h3 {
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.booking-side p {
+  color: #E2D9ED;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.info-line {
+  border-top: 1px solid rgba(255,255,255,.18);
+  padding-top: 13px;
+  margin-top: 13px;
+}
+
+/* TABLE */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th {
+  background: #F8F5FA;
+  color: var(--muted);
+  text-align: left;
+  font-size: 12px;
+  padding: 14px;
+  font-weight: 600;
+}
+
+td {
+  padding: 15px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status.pending {
+  background: #F8F0DF;
+  color: #97712D;
+}
+
+.status.completed {
+  background: #E8F3EF;
+  color: var(--success);
+}
+.status.accepted { background: #E8F3EF; color: #28765B; }
+.status.rejected { background: #F9E9EB; color: var(--danger); }
+.status.action-needed { background: #F8F0DF; color: #97712D; }
+.prof-action { border-radius: 7px; padding: 7px 10px; font-size: 12px; font-weight: 600; margin: 2px; }
+.prof-accept { background: #E8F3EF; color: #28765B; }
+.prof-reject { background: #F9E9EB; color: var(--danger); }
+.prof-complete { background: #F0ECF8; color: var(--purple); }
+
+
+.status.cancelled {
+  background: #F9E9EB;
+  color: var(--danger);
+}
+
+.cancel-btn {
+  color: var(--danger);
+  background: #F9E9EB;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cancel-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px 15px;
+  font-size: 14px;
+}
+
+/* AVAILABILITY AND APPOINTMENT DETAILS */
+.availability-note {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.details-btn {
+  color: var(--purple);
+  background: #F0ECF8;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.details-dialog {
+  width: min(520px, calc(100% - 30px));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  color: var(--text);
+  box-shadow: 0 20px 60px rgba(20, 15, 35, .22);
+}
+
+.details-dialog::backdrop { background: rgba(20, 15, 35, .55); }
+.details-dialog-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+.details-dialog-header h2 { margin: 6px 0 0; font-size: 21px; }
+.eyebrow { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.2px; }
+.dialog-close { border: 0; background: transparent; color: var(--muted); font-size: 27px; cursor: pointer; line-height: 1; }
+.details-dialog-content { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+.detail-field { padding: 12px; border: 1px solid var(--border); border-radius: 9px; min-width: 0; }
+.detail-field span { display: block; color: var(--muted); font-size: 11px; margin-bottom: 5px; }
+.detail-field strong { display: block; font-size: 13px; overflow-wrap: anywhere; }
+.detail-field.wide { grid-column: 1 / -1; }
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+  .sidebar {
+    width: 210px;
+  }
+
+  .content {
+    padding: 25px 20px;
+  }
+
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 650px) {
+  .auth-container {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-banner {
+    min-height: 220px;
+    padding: 30px;
+  }
+
+  .banner-content h1 {
+    font-size: 27px;
+  }
+
+  .banner-footer {
+    margin-top: 25px;
+  }
+
+  .auth-form-area {
+    padding: 30px 25px;
+  }
+
+  .app-layout {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .sidebar .brand {
+    padding: 8px 10px 15px;
+  }
+
+  .nav-label,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .nav-item {
+    display: inline-flex;
+    width: auto;
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .topbar {
+    padding: 0 18px;
+  }
+
+  .content {
+    padding: 22px 15px;
+  }
+
+  .stats-grid,
+  .quick-grid,
+  .staff-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="auth-page">
+  <div class="auth-container">
+
+    <div class="auth-banner">
+      <div class="brand">
+        <div class="brand-icon">U</div>
+        UTM Connect
+      </div>
+
+      <div class="banner-content">
+        <h1>Welcome to a smarter campus experience.</h1>
+        <p>
+          Connect with your lecturers, arrange academic consultations
+          and manage your university appointments in one place.
+        </p>
+      </div>
+
+      <div class="banner-footer">
+        University Appointment Booking System
+        <br>Faculty of Computing · UTM
+      </div>
+    </div>
+
+    <div class="auth-form-area" id="loginFormArea">
+      <h2>Welcome Back</h2>
+      <p class="auth-subtitle">Sign in to access your student dashboard.</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail"
+                 placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword"
+                 placeholder="Enter your password" required>
+        </div>
+
+        <button class="primary-btn full-btn" type="submit">
+          Sign In
+        </button>
+      </form>
+
+      <div class="auth-switch">
+        Don't have an account?
+        <span onclick="showRegister()">Create Account</span>
+      </div>
+      <div class="auth-switch">Are you a professor? <span onclick="showProfessorLogin()">Professor Login</span></div>
+
+      <div class="demo-note">
+      <strong>New to UTM Connect?</strong><br>
+      Create your student account to access academic services,
+      connect with lecturers and manage your appointments.
+      </div>
+    </div>
+
+    <div class="auth-form-area hidden" id="professorLoginArea">
+      <h2>Professor Sign In</h2>
+      <p class="auth-subtitle">Sign in with your registered professor account.</p>
+      <form id="professorLoginForm">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="professorLoginEmail" placeholder="Enter your professor email" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="professorLoginPassword" placeholder="Enter your password" required>
+        </div>
+        <button class="primary-btn full-btn" type="submit">Sign In as Professor</button>
+      </form>
+      <div class="auth-switch">New professor? <span onclick="showProfessorRegister()">Create Professor Account</span></div>
+      <div class="auth-switch">Student? <span onclick="showLogin()">Student Sign In</span></div>
+    </div>
+
+    <div class="auth-form-area hidden" id="professorRegisterArea">
+      <h2>Professor Registration</h2>
+      <p class="auth-subtitle">Create your professor account and choose your own password.</p>
+      <form id="professorRegisterForm">
+        <div class="form-group">
+          <label>Professor Name</label>
+          <select id="professorRegisterName" required>
+            <option value="">Select your name</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="professorRegisterEmail" placeholder="Enter your university email" required>
+        </div>
+        <div class="form-group">
+          <label>Create Password</label>
+          <input type="password" id="professorRegisterPassword" placeholder="At least 8 characters" minlength="8" required>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="professorConfirmPassword" placeholder="Confirm your password" minlength="8" required>
+        </div>
+        <button class="primary-btn full-btn" type="submit">Create Professor Account</button>
+      </form>
+      <div class="auth-switch">Already registered? <span onclick="showProfessorLogin()">Sign In</span></div>
+      <div class="auth-switch">Student? <span onclick="showLogin()">Student Sign In</span></div>
+    </div>
+
+    <div class="auth-form-area hidden" id="registerFormArea">
+      <h2>Create Account</h2>
+      <p class="auth-subtitle">Register to start using UTM Connect.</p>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="registerName"
+                 placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="registerEmail"
+                 placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label>Student ID</label>
+          <input type="text" id="registerStudentId"
+                 placeholder="Enter your student ID" required>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="registerPassword"
+                 placeholder="At least 6 characters"
+                 minlength="6" required>
+        </div>
+
+        <button class="primary-btn full-btn" type="submit">
+          Create Account
+        </button>
+      </form>
+
+      <div class="auth-switch">
+        Already have an account?
+        <span onclick="showLogin()">Sign In</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAIN APPLICATION -->
+<div id="mainApp" class="app-layout hidden">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">U</div>
+      UTM Connect
+    </div>
+
+    <div class="nav-label">Main Menu</div>
+
+    <button class="nav-item active" data-page="dashboard"
+            onclick="showPage('dashboard', this)">
+      <span class="nav-icon">⌂</span> Dashboard
+    </button>
+
+    <button class="nav-item" data-page="staff"
+            onclick="showPage('staff', this)">
+      <span class="nav-icon">♙</span> Lecturers & Subjects
+    </button>
+
+    <button class="nav-item" data-page="booking"
+            onclick="showPage('booking', this)">
+      <span class="nav-icon">＋</span> Book Appointment
+    </button>
+
+    <button class="nav-item" data-page="appointments"
+            onclick="showPage('appointments', this)">
+      <span class="nav-icon">▤</span> My Appointments
+    </button>
+
+    <div class="sidebar-bottom">
+      <button class="nav-item" onclick="logout()">
+        <span class="nav-icon">↪</span> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+
+    <header class="topbar">
+      <h2 id="topbarTitle">Dashboard</h2>
+
+      <div class="user-info">
+        <div class="avatar" id="userAvatar">S</div>
+        <span id="userDisplayName">Student</span>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section id="dashboardPage" class="page">
+        <div class="welcome">
+          <h1 id="welcomeName">Welcome!</h1>
+          <p>Manage your academic appointments with UTM Connect.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top">
+              Total Appointments
+              <div class="stat-icon">▤</div>
+            </div>
+            <div class="stat-number" id="totalCount">0</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              Upcoming Appointments
+              <div class="stat-icon">◷</div>
+            </div>
+            <div class="stat-number" id="upcomingCount">0</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              Completed Appointments
+              <div class="stat-icon">✓</div>
+            </div>
+            <div class="stat-number" id="completedCount">0</div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Quick Actions</h2>
+
+        <div class="quick-grid">
+          <div class="quick-card">
+            <h3>Find a Lecturer</h3>
+            <p>
+              Browse your subjects and view the available lecturer
+              information.
+            </p>
+            <button class="primary-btn"
+                    onclick="showPage('staff')">
+              View Lecturers
+            </button>
+          </div>
+
+          <div class="quick-card">
+            <h3>Book an Appointment</h3>
+            <p>
+              Request an academic consultation by choosing a subject,
+              date and time.
+            </p>
+            <button class="primary-btn"
+                    onclick="showPage('booking')">
+              Book Now
+            </button>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:25px">
+          <h2 class="section-title">Recent Appointments</h2>
+          <div id="recentAppointments"></div>
+        </div>
+      </section>
+
+      <!-- LECTURERS AND SUBJECTS -->
+      <section id="staffPage" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <h1>Lecturers & Subjects</h1>
+            <p>Browse the five subjects in your semester.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="text" id="staffSearch"
+                 placeholder="Search subject or lecturer..."
+                 oninput="renderStaff()">
+
+          <select id="subjectFilter" onchange="renderStaff()">
+            <option value="">All Subjects</option>
+            <option value="MCSP1103">MCSP1103</option>
+            <option value="MCSP1153">MCSP1153</option>
+            <option value="MCSP1163">MCSP1163</option>
+            <option value="MCSP1403">MCSP1403</option>
+            <option value="MCSP1433">MCSP1433</option>
+          </select>
+        </div>
+
+        <div id="staffGrid" class="staff-grid"></div>
+      </section>
+
+      <!-- BOOKING -->
+      <section id="bookingPage" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <h1>Book an Appointment</h1>
+            <p>Submit a request for an academic consultation.</p>
+          </div>
+        </div>
+
+        <div class="booking-layout">
+
+          <div class="booking-form">
+            <h2>Appointment Details</h2>
+
+            <form id="bookingForm">
+
+              <div class="form-group">
+                <label>Choose Subject</label>
+                <select id="bookingSubject" required>
+                  <option value="">Select a subject</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Lecturer</label>
+                <input type="text" id="bookingLecturer"
+                       readonly placeholder="Select a subject first">
+              </div>
+
+              <div class="form-group">
+                <label>Appointment Date</label>
+                <input type="date" id="bookingDate" required>
+              </div>
+
+              <div class="form-group">
+                <label>Appointment Time</label>
+                <select id="bookingTime" required>
+                  <option value="">Select a subject and date first</option>
+                </select>
+                <small class="availability-note" id="availabilityNote">
+                  Available time slots will appear after you choose a subject and date.
+                </small>
+              </div>
+
+              <div class="form-group">
+                <label>Consultation Type</label>
+                <select id="bookingType" required>
+                  <option value="">Choose consultation type</option>
+                  <option>Face-to-Face</option>
+                  <option>Online Meeting</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Reason for Appointment</label>
+                <textarea id="bookingReason" rows="4"
+                          placeholder="Explain the reason for your appointment..."
+                          required></textarea>
+              </div>
+
+              <button class="primary-btn full-btn" type="submit">
+                Submit Appointment Request
+              </button>
+
+            </form>
+          </div>
+
+          <div class="booking-side">
+            <h3>Booking Information</h3>
+            <p>
+              Use this form to request an academic consultation
+              related to your subjects.
+            </p>
+
+            <div class="info-line">
+              <strong>Step 1</strong>
+              <p>Select your subject and lecturer.</p>
+            </div>
+
+            <div class="info-line">
+              <strong>Step 2</strong>
+              <p>Choose a suitable date and time.</p>
+            </div>
+
+            <div class="info-line">
+              <strong>Step 3</strong>
+              <p>Submit your appointment request.</p>
+            </div>
+
+            <div class="info-line">
+              <strong>Note</strong>
+              <p>
+                This prototype records requests locally.
+                It does not send a real booking to a lecturer.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- MY APPOINTMENTS -->
+      <section id="appointmentsPage" class="page hidden">
+        <div class="page-heading">
+          <div>
+            <h1>My Appointments</h1>
+            <p>View and manage your appointment requests.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap" id="appointmentsTable"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- PROFESSOR DASHBOARD -->
+<div id="professorApp" class="app-layout hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">U</div> UTM Connect</div>
+    <div class="nav-label">PROFESSOR PORTAL</div>
+    <button class="nav-item active" data-prof-page="overview" onclick="showProfessorPage('overview', this)"><span class="nav-icon">⌂</span> Dashboard</button>
+    <button class="nav-item" data-prof-page="requests" onclick="showProfessorPage('requests', this)"><span class="nav-icon">▤</span> Appointment Requests</button>
+    <div class="sidebar-bottom"><button class="nav-item" onclick="logout()"><span class="nav-icon">↪</span> Sign Out</button></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><h2 id="professorTopbarTitle">Professor Dashboard</h2><div class="user-info"><div class="avatar" id="professorAvatar">P</div><span id="professorDisplayName">Professor</span></div></header>
+    <div class="content">
+      <section id="profOverviewPage" class="page">
+        <div class="welcome"><h1 id="professorWelcome">Welcome!</h1><p>Review and manage appointment requests for your consultations.</p></div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-top">Total Requests</div><div class="stat-number" id="profTotal">0</div></div>
+          <div class="stat-card"><div class="stat-top">Pending Requests</div><div class="stat-number" id="profPending">0</div></div>
+          <div class="stat-card"><div class="stat-top">Accepted Requests</div><div class="stat-number" id="profAccepted">0</div></div>
+        </div>
+        <div class="panel"><h2 class="section-title">Recent Appointment Requests</h2><div class="table-wrap" id="professorRequestsTable"></div></div>
+      </section>
+      <section id="profRequestsPage" class="page hidden">
+        <div class="page-heading"><div><h1>Appointment Requests</h1><p>Accept, reject, or complete student appointment requests.</p></div></div>
+        <div class="panel"><div class="table-wrap" id="professorAllRequestsTable"></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- APPOINTMENT DETAILS DIALOG -->
+<dialog id="appointmentDetailsDialog" class="details-dialog">
+  <div class="details-dialog-header">
+    <div>
+      <span class="eyebrow">APPOINTMENT INFORMATION</span>
+      <h2>Appointment Details</h2>
+    </div>
+    <button class="dialog-close" type="button" onclick="closeAppointmentDetails()" aria-label="Close">&times;</button>
+  </div>
+  <div id="appointmentDetailsContent" class="details-dialog-content"></div>
+  <button class="primary-btn full-btn" type="button" onclick="closeAppointmentDetails()">Close</button>
+</dialog>
+
+<script>
+/* SUBJECT AND LECTURER INFORMATION */
+
+const staff = [
+  {
+    code: "MCSP1103",
+    name: "Dr. Noraini Ibrahim",
+    subject: "Software Requirements",
+    malay: "Keperluan Perisian",
+    expertise: "Requirements Engineering"
+  },
+  {
+    code: "MCSP1153",
+    name: "Dr. Mohd Razak Samingan",
+    subject: "Advanced Software Architecture and Design",
+    malay: "Seni Bina dan Reka Bentuk Perisian Lanjutan",
+    expertise: "Software Architecture and Design"
+  },
+  {
+    code: "MCSP1163",
+    name: "Assoc. Prof. Dr. Radziah Mohamad",
+    subject: "Software Testing",
+    malay: "Pengujian Perisian",
+    expertise: "Software Testing"
+  },
+  {
+    code: "MCSP1403",
+    name: "Assoc. Prof. Dr. Radziah Mohamad",
+    subject: "Advanced Software Quality Assurance",
+    malay: "Jaminan Kualiti Perisian Lanjutan",
+    expertise: "Software Quality Assurance"
+  },
+  {
+    code: "MCSP1433",
+    name: "Prof. Ts. Dr. Wan Mohd Nasir bin Wan Kadir",
+    subject: "Software Project and Configuration Management",
+    malay: "Pengurusan Projek dan Konfigurasi Perisian",
+    expertise: "Software Configuration Management"
+  }
+];
+
+/* LOCAL STORAGE */
+
+function getUsers() {
+  return JSON.parse(localStorage.getItem("utmUsers") || "[]");
+}
+
+function saveUsers(users) {
+  localStorage.setItem("utmUsers", JSON.stringify(users));
+}
+
+function getAppointments() {
+  return JSON.parse(localStorage.getItem("utmAppointments") || "[]");
+}
+
+function saveAppointments(appointments) {
+  localStorage.setItem("utmAppointments", JSON.stringify(appointments));
+}
+
+let currentUser = JSON.parse(
+  sessionStorage.getItem("utmCurrentUser") || "null"
+);
+
+/* AUTHENTICATION */
+
+function showRegister() {
+  document.getElementById("loginFormArea").classList.add("hidden");
+  document.getElementById("professorLoginArea").classList.add("hidden");
+  document.getElementById("professorRegisterArea").classList.add("hidden");
+  document.getElementById("registerFormArea").classList.remove("hidden");
+}
+
+function showLogin() {
+  document.getElementById("registerFormArea").classList.add("hidden");
+  document.getElementById("professorLoginArea").classList.add("hidden");
+  document.getElementById("professorRegisterArea").classList.add("hidden");
+  document.getElementById("loginFormArea").classList.remove("hidden");
+}
+
+function showProfessorLogin() {
+  document.getElementById("loginFormArea").classList.add("hidden");
+  document.getElementById("registerFormArea").classList.add("hidden");
+  document.getElementById("professorRegisterArea").classList.add("hidden");
+  document.getElementById("professorLoginArea").classList.remove("hidden");
+}
+
+function showProfessorRegister() {
+  document.getElementById("loginFormArea").classList.add("hidden");
+  document.getElementById("registerFormArea").classList.add("hidden");
+  document.getElementById("professorLoginArea").classList.add("hidden");
+  document.getElementById("professorRegisterArea").classList.remove("hidden");
+}
+
+function getProfessors() {
+  return JSON.parse(localStorage.getItem("utmProfessors") || "[]");
+}
+
+function saveProfessors(professors) {
+  localStorage.setItem("utmProfessors", JSON.stringify(professors));
+}
+
+function populateProfessorOptions() {
+  const select = document.getElementById("professorRegisterName");
+  if (!select) return;
+  select.innerHTML = '<option value="">Select your name</option>' +
+    [...new Set(staff.map(person => person.name))].map(name =>
+      `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`
+    ).join("");
+}
+
+document.getElementById("professorRegisterForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const name = document.getElementById("professorRegisterName").value;
+  const email = document.getElementById("professorRegisterEmail").value.trim().toLowerCase();
+  const password = document.getElementById("professorRegisterPassword").value;
+  const confirmPassword = document.getElementById("professorConfirmPassword").value;
+  const professors = getProfessors();
+
+  if (password !== confirmPassword) {
+    alert("Passwords do not match. Please try again.");
+    return;
+  }
+  if (professors.some(person => person.email === email)) {
+    alert("A professor account with this email already exists.");
+    return;
+  }
+  if (professors.some(person => person.name === name)) {
+    alert("An account has already been created for this professor name.");
+    return;
+  }
+
+  professors.push({ id: Date.now(), name, email, password, role: "professor" });
+  saveProfessors(professors);
+  alert("Professor account created. You can now sign in with your email and password.");
+  document.getElementById("professorRegisterForm").reset();
+  showProfessorLogin();
+});
+
+document.getElementById("professorLoginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const email = document.getElementById("professorLoginEmail").value.trim().toLowerCase();
+  const password = document.getElementById("professorLoginPassword").value;
+  const professor = getProfessors().find(person => person.email === email && person.password === password);
+  if (!professor) {
+    alert("Incorrect email or password. Please check your details or create an account.");
+    return;
+  }
+  loginUser(professor);
+});
+
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("registerName").value.trim();
+  const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+  const studentId = document.getElementById("registerStudentId").value.trim();
+  const password = document.getElementById("registerPassword").value;
+
+  let users = getUsers();
+
+  if (users.some(user => user.email === email)) {
+    alert("An account with this email already exists.");
+    return;
+  }
+
+  const newUser = {
+    id: Date.now(),
+    name,
+    email,
+    studentId,
+    password
+  };
+
+  users.push(newUser);
+  saveUsers(users);
+
+  alert("Account created successfully. You can now sign in.");
+
+  document.getElementById("registerForm").reset();
+  showLogin();
+});
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password = document.getElementById("loginPassword").value;
+
+  const user = getUsers().find(
+    item => item.email === email && item.password === password
+  );
+
+  if (!user) {
+    alert("Incorrect email or password. Please try again.");
+    return;
+  }
+
+  loginUser(user);
+});
+
+function loginUser(user) {
+  currentUser = user;
+  sessionStorage.setItem("utmCurrentUser", JSON.stringify(user));
+  document.getElementById("loginPage").classList.add("hidden");
+  document.getElementById("mainApp").classList.add("hidden");
+  document.getElementById("professorApp").classList.add("hidden");
+
+  if (user.role === "professor") {
+    document.getElementById("professorApp").classList.remove("hidden");
+    document.getElementById("professorDisplayName").textContent = user.name;
+    document.getElementById("professorAvatar").textContent = user.name.charAt(0).toUpperCase();
+    document.getElementById("professorWelcome").textContent = "Welcome, " + user.name + "!";
+    renderProfessorDashboard();
+    return;
+  }
+
+  document.getElementById("mainApp").classList.remove("hidden");
+  document.getElementById("userDisplayName").textContent = user.name;
+  document.getElementById("userAvatar").textContent = user.name.charAt(0).toUpperCase();
+  document.getElementById("welcomeName").textContent = "Welcome, " + user.name + "!";
+  updateDashboard();
+  renderStaff();
+  renderAppointments();
+}
+
+function logout() {
+  sessionStorage.removeItem("utmCurrentUser");
+  currentUser = null;
+  document.getElementById("mainApp").classList.add("hidden");
+  document.getElementById("professorApp").classList.add("hidden");
+  document.getElementById("loginPage").classList.remove("hidden");
+  document.getElementById("loginForm").reset();
+  document.getElementById("professorLoginForm").reset();
+  document.getElementById("professorRegisterForm").reset();
+  showLogin();
+}
+
+/* PAGE NAVIGATION */
+
+const pageTitles = {
+  dashboard: "Dashboard",
+  staff: "Lecturers & Subjects",
+  booking: "Book Appointment",
+  appointments: "My Appointments"
+};
+
+function showPage(page, button) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.add("hidden");
+  });
+
+  document.getElementById(page + "Page").classList.remove("hidden");
+
+  document.getElementById("topbarTitle").textContent =
+    pageTitles[page] || "UTM Connect";
+
+  document.querySelectorAll(".nav-item[data-page]").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  } else {
+    const matchingButton = document.querySelector(
+      '.nav-item[data-page="' + page + '"]'
+    );
+
+    if (matchingButton) matchingButton.classList.add("active");
+  }
+
+  if (page === "dashboard") updateDashboard();
+  if (page === "staff") renderStaff();
+  if (page === "appointments") renderAppointments();
+}
+
+/* LECTURER DIRECTORY */
+
+function renderStaff() {
+  const grid = document.getElementById("staffGrid");
+  if (!grid) return;
+
+  const search = document.getElementById("staffSearch").value.toLowerCase();
+  const filter = document.getElementById("subjectFilter").value;
+
+  const filtered = staff.filter(person => {
+    const matchesSearch =
+      person.name.toLowerCase().includes(search) ||
+      person.subject.toLowerCase().includes(search) ||
+      person.code.toLowerCase().includes(search);
+
+    const matchesFilter = !filter || person.code === filter;
+
+    return matchesSearch && matchesFilter;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="empty-state">No matching subjects found.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(person => `
+    <div class="staff-card">
+      <div class="staff-header">
+        <div class="staff-avatar">
+          ${person.name.charAt(0)}
+        </div>
+
+        <div>
+          <h3>${escapeHTML(person.name)}</h3>
+          <p>${escapeHTML(person.code)}</p>
+        </div>
+      </div>
+
+      <div class="staff-detail">
+        <strong>Subject:</strong><br>
+        ${escapeHTML(person.subject)}<br>
+        <span>${escapeHTML(person.malay)}</span>
+        <br><br>
+        <strong>Expertise:</strong>
+        ${escapeHTML(person.expertise)}
+        <br>
+        <span class="status-note">
+          Faculty of Computing
+        </span>
+      </div>
+
+      <button class="primary-btn"
+        style="margin-top:15px;width:100%"
+        onclick="bookWithSubject('${person.code}')">
+        Book Consultation
+      </button>
+    </div>
+  `).join("");
+}
+
+/* BOOKING SUBJECTS */
+
+function populateBookingSubjects() {
+  const select = document.getElementById("bookingSubject");
+
+  select.innerHTML =
+    '<option value="">Select a subject</option>' +
+    staff.map(person => `
+      <option value="${person.code}">
+        ${person.code} - ${person.subject}
+      </option>
+    `).join("");
+}
+
+document.getElementById("bookingSubject").addEventListener("change", function() {
+  const selected = staff.find(person => person.code === this.value);
+
+  document.getElementById("bookingLecturer").value =
+    selected ? selected.name : "";
+  updateAvailableTimes();
+});
+
+document.getElementById("bookingDate").addEventListener("change", updateAvailableTimes);
+
+const availableTimeSlots = [
+  "09:00 AM", "10:00 AM", "11:00 AM", "12:00 PM",
+  "02:00 PM", "03:00 PM", "04:00 PM"
+];
+
+function updateAvailableTimes() {
+  const subjectCode = document.getElementById("bookingSubject").value;
+  const date = document.getElementById("bookingDate").value;
+  const timeSelect = document.getElementById("bookingTime");
+  const note = document.getElementById("availabilityNote");
+
+  timeSelect.innerHTML = '<option value="">Select an available time</option>';
+
+  if (!subjectCode || !date) {
+    timeSelect.innerHTML = '<option value="">Select a subject and date first</option>';
+    note.textContent = "Available time slots will appear after you choose a subject and date.";
+    return;
+  }
+
+  const selectedLecturer = staff.find(person => person.code === subjectCode);
+  const bookedTimes = getAppointments()
+    .filter(item => item.lecturer === selectedLecturer.name && item.date === date && item.status !== "Cancelled")
+    .map(item => item.time);
+  const available = availableTimeSlots.filter(time => !bookedTimes.includes(time));
+
+  available.forEach(time => {
+    const option = document.createElement("option");
+    option.value = time;
+    option.textContent = time;
+    timeSelect.appendChild(option);
+  });
+
+  if (available.length === 0) {
+    timeSelect.innerHTML = '<option value="">No slots available</option>';
+    note.textContent = "All listed times have appointment requests for this lecturer and date. Choose another date.";
+  } else {
+    note.textContent = `${available.length} time slot(s) currently available for this lecturer and date.`;
+  }
+}
+
+function bookWithSubject(code) {
+  document.getElementById("bookingSubject").value = code;
+  document.getElementById("bookingSubject").dispatchEvent(new Event("change"));
+  showPage("booking");
+}
+
+/* APPOINTMENT BOOKING */
+
+const dateInput = document.getElementById("bookingDate");
+const today = new Date();
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (!currentUser) {
+    alert("Please sign in first.");
+    return;
+  }
+
+  const subjectCode = document.getElementById("bookingSubject").value;
+  const selected = staff.find(person => person.code === subjectCode);
+
+  if (!selected) {
+    alert("Please select a valid subject.");
+    return;
+  }
+
+  const date = document.getElementById("bookingDate").value;
+
+  if (date < localToday) {
+    alert("Please select a future date.");
+    return;
+  }
+
+  const appointment = {
+    id: Date.now(),
+    userId: currentUser.id,
+    studentName: currentUser.name,
+    studentEmail: currentUser.email,
+    subjectCode: selected.code,
+    subject: selected.subject,
+    lecturer: selected.name,
+    date,
+    time: document.getElementById("bookingTime").value,
+    type: document.getElementById("bookingType").value,
+    reason: document.getElementById("bookingReason").value.trim(),
+    status: "Pending"
+  };
+
+  const appointments = getAppointments();
+  appointments.push(appointment);
+  saveAppointments(appointments);
+
+  alert("Appointment request submitted successfully!");
+
+  this.reset();
+  document.getElementById("bookingLecturer").value = "";
+  updateAvailableTimes();
+
+  updateDashboard();
+  renderAppointments();
+  showPage("appointments");
+});
+
+/* APPOINTMENT LIST */
+
+function getUserAppointments() {
+  if (!currentUser) return [];
+
+  return getAppointments().filter(
+    appointment => appointment.userId === currentUser.id
+  );
+}
+
+function renderAppointments() {
+  const container = document.getElementById("appointmentsTable");
+  if (!container) return;
+
+  const appointments = getUserAppointments()
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+  if (appointments.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <h3>No appointments yet</h3>
+        <p style="margin-top:8px">
+          Your appointment requests will appear here.
+        </p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = `
+    <table>
+      <thead>
+        <tr>
+          <th>Subject</th>
+          <th>Lecturer</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        ${appointments.map(item => `
+          <tr>
+            <td>
+              <strong>${escapeHTML(item.subjectCode)}</strong>
+              <br>
+              <span style="color:#777;font-size:11px">
+                ${escapeHTML(item.subject)}
+              </span>
+            </td>
+
+            <td>${escapeHTML(item.lecturer)}</td>
+            <td>${formatDate(item.date)}</td>
+            <td>${escapeHTML(item.time)}</td>
+            <td>${escapeHTML(item.type)}</td>
+
+            <td>
+              <span class="status ${item.status.toLowerCase()}">
+                ${escapeHTML(item.status)}
+              </span>
+            </td>
+
+            <td>
+              <button class="details-btn" onclick="viewAppointmentDetails(${item.id})">
+                Details
+              </button>
+              <button class="cancel-btn"
+                onclick="cancelAppointment(${item.id})"
+                ${item.status !== "Pending" ? "disabled" : ""}>
+                Cancel
+              </button>
+            </td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
+
+function viewAppointmentDetails(id) {
+  const appointment = getUserAppointments().find(item => item.id === id);
+  if (!appointment) return;
+
+  const content = document.getElementById("appointmentDetailsContent");
+  content.innerHTML = `
+    <div class="detail-field"><span>Subject Code</span><strong>${escapeHTML(appointment.subjectCode)}</strong></div>
+    <div class="detail-field"><span>Subject</span><strong>${escapeHTML(appointment.subject)}</strong></div>
+    <div class="detail-field"><span>Lecturer</span><strong>${escapeHTML(appointment.lecturer)}</strong></div>
+    <div class="detail-field"><span>Date</span><strong>${formatDate(appointment.date)}</strong></div>
+    <div class="detail-field"><span>Time</span><strong>${escapeHTML(appointment.time)}</strong></div>
+    <div class="detail-field"><span>Consultation Type</span><strong>${escapeHTML(appointment.type)}</strong></div>
+    <div class="detail-field"><span>Status</span><strong>${escapeHTML(appointment.status)}</strong></div>
+    <div class="detail-field wide"><span>Reason</span><strong>${escapeHTML(appointment.reason || "Not provided")}</strong></div>
+  `;
+
+  document.getElementById("appointmentDetailsDialog").showModal();
+}
+
+function closeAppointmentDetails() {
+  const dialog = document.getElementById("appointmentDetailsDialog");
+  if (dialog.open) dialog.close();
+}
+
+function cancelAppointment(id) {
+  const confirmed = confirm(
+    "Are you sure you want to cancel this appointment?"
+  );
+
+  if (!confirmed) return;
+
+  const appointments = getAppointments();
+
+  const updated = appointments.map(item => {
+    if (item.id === id && item.userId === currentUser.id &&
+        item.status === "Pending") {
+      return { ...item, status: "Cancelled" };
+    }
+
+    return item;
+  });
+
+  saveAppointments(updated);
+
+  alert("Appointment cancelled.");
+
+  renderAppointments();
+  updateDashboard();
+}
+
+/* DASHBOARD INFORMATION */
+
+function updateDashboard() {
+  if (!currentUser) return;
+
+  const appointments = getUserAppointments();
+
+  const upcoming = appointments.filter(item =>
+    item.status === "Pending" && item.date >= localToday
+  );
+
+  const completed = appointments.filter(item =>
+    item.status === "Completed"
+  );
+
+  document.getElementById("totalCount").textContent =
+    appointments.length;
+
+  document.getElementById("upcomingCount").textContent =
+    upcoming.length;
+
+  document.getElementById("completedCount").textContent =
+    completed.length;
+
+  const recent = [...appointments]
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .slice(0, 5);
+
+  const recentContainer =
+    document.getElementById("recentAppointments");
+
+  if (recent.length === 0) {
+    recentContainer.innerHTML = `
+      <div class="empty-state">
+        No recent appointments. Book your first consultation!
+      </div>
+    `;
+    return;
+  }
+
+  recentContainer.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Lecturer</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${recent.map(item => `
+            <tr>
+              <td>${escapeHTML(item.subjectCode)}</td>
+              <td>${escapeHTML(item.lecturer)}</td>
+              <td>${formatDate(item.date)}</td>
+              <td>
+                <span class="status ${item.status.toLowerCase()}">
+                  ${escapeHTML(item.status)}
+                </span>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* PROFESSOR DASHBOARD */
+function getProfessorAppointments() {
+  if (!currentUser || currentUser.role !== "professor") return [];
+  return getAppointments().filter(item => item.lecturer === currentUser.name)
+    .sort((a, b) => new Date(a.date) - new Date(b.date));
+}
+
+function renderProfessorDashboard() {
+  const items = getProfessorAppointments();
+  document.getElementById("profTotal").textContent = items.length;
+  document.getElementById("profPending").textContent = items.filter(x => x.status === "Pending").length;
+  document.getElementById("profAccepted").textContent = items.filter(x => x.status === "Accepted").length;
+  renderProfessorTable("professorRequestsTable", items.slice(0, 5));
+  renderProfessorTable("professorAllRequestsTable", items);
+}
+
+function renderProfessorTable(containerId, items) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  if (!items.length) {
+    container.innerHTML = '<div class="empty-state">No appointment requests yet.</div>';
+    return;
+  }
+  container.innerHTML = `<table><thead><tr><th>Student</th><th>Subject</th><th>Date</th><th>Time</th><th>Type</th><th>Status</th><th>Action</th></tr></thead><tbody>
+    ${items.map(item => `<tr>
+      <td>${escapeHTML(item.studentName || "Student")}<br><span style="color:#777;font-size:11px">${escapeHTML(item.studentEmail || "")}</span></td>
+      <td>${escapeHTML(item.subjectCode)}<br><span style="color:#777;font-size:11px">${escapeHTML(item.subject)}</span></td>
+      <td>${formatDate(item.date)}</td><td>${escapeHTML(item.time)}</td><td>${escapeHTML(item.type)}</td>
+      <td><span class="status ${item.status.toLowerCase()}">${escapeHTML(item.status)}</span></td>
+      <td>${item.status === "Pending" ? `<button class="prof-action prof-accept" onclick="updateProfessorAppointment(${item.id}, 'Accepted')">Accept</button><button class="prof-action prof-reject" onclick="updateProfessorAppointment(${item.id}, 'Rejected')">Reject</button>` : item.status === "Accepted" ? `<button class="prof-action prof-complete" onclick="updateProfessorAppointment(${item.id}, 'Completed')">Complete</button>` : "—"}</td>
+    </tr>`).join("")}
+  </tbody></table>`;
+}
+
+function updateProfessorAppointment(id, status) {
+  const appointments = getAppointments();
+  const updated = appointments.map(item =>
+    item.id === id && item.lecturer === currentUser.name ? { ...item, status } : item
+  );
+  saveAppointments(updated);
+  renderProfessorDashboard();
+}
+
+function showProfessorPage(page, button) {
+  document.getElementById("profOverviewPage").classList.toggle("hidden", page !== "overview");
+  document.getElementById("profRequestsPage").classList.toggle("hidden", page !== "requests");
+  document.getElementById("professorTopbarTitle").textContent = page === "requests" ? "Appointment Requests" : "Professor Dashboard";
+  document.querySelectorAll("[data-prof-page]").forEach(item => item.classList.remove("active"));
+  if (button) button.classList.add("active");
+  renderProfessorDashboard();
+}
+
+/* HELPER FUNCTIONS */
+
+function formatDate(dateString) {
+  const date = new Date(dateString + "T00:00:00");
+
+  return date.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  });
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+/* APPLICATION STARTUP */
+
+populateBookingSubjects();
+populateProfessorOptions();
+updateAvailableTimes();
+
+if (currentUser) {
+  loginUser(currentUser);
+}
+</script>
+
+</body>
+</html>
