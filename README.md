@@ -1,1 +1,1 @@
-[UTMC-4] Clarify student registration documentation
+[UTMC-4] Update student registration documentation
