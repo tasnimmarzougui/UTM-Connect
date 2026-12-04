@@ -1,2 +1,1 @@
-# UTM-Connect
-University Appointment Booking System
+Working on UTMC-68 Manage Professor Availability.
