@@ -1,2 +1,1 @@
-Working on UTMC-4 Student Registration.
-Update student registration documentation
+[UTMC-4] Clarify student registration documentation
